@@ -1,4 +1,4 @@
-<img width="1840" height="842" alt="image" src="https://github.com/user-attachments/assets/d4f6a0da-7551-4ea3-bbc8-9946d1de509f" /># User Stories
+# User Stories
 
 ## User Story Template
 
