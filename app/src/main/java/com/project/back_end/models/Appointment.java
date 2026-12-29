@@ -30,7 +30,7 @@ public class Appointment {
     @NotNull
     private Patient patient;
 
-    @Future
+    @Future(message = "Appointment time must be in the future")
     private LocalDateTime appointmentTime;
 
     private int status; // 0 = Scheduled, 1 = Completed
