@@ -1,18 +1,14 @@
 
 import { deleteDoctor } from "../services/doctorServices.js";
 import { getPatientData } from "../services/patientServices.js";
-import { showBookingOverlay } from "./modals.js";
 
 export function createDoctorCard(doctor) {
-
-    // Create the main card
+    //Create main card
     const card = document.createElement("div");
     card.classList.add("doctor-card");
-
-    // Get the user's role
+    //Get  the user's role
     const role = localStorage.getItem("userRole");
-
-    // Create doctor information section
+    
     const infoDiv = document.createElement("div");
     infoDiv.classList.add("doctor-info");
 
@@ -20,7 +16,7 @@ export function createDoctorCard(doctor) {
     name.textContent = doctor.name;
 
     const specialization = document.createElement("p");
-    specialization.textContent = `Specialization: ${doctor.specialization}`;
+    specialization.textContent = `Specialization: ${doctor.specialty}`;
 
     const email = document.createElement("p");
     email.textContent = `Email: ${doctor.email}`;
@@ -33,17 +29,17 @@ export function createDoctorCard(doctor) {
                 : doctor.availableTimes
         }`;
 
-    // Add doctor information to the information section
+
     infoDiv.appendChild(name);
     infoDiv.appendChild(specialization);
     infoDiv.appendChild(email);
     infoDiv.appendChild(availability);
 
-    // Create action buttons container
+    
     const actionsDiv = document.createElement("div");
     actionsDiv.classList.add("card-actions");
 
-    // Admin: Delete button
+    // Admin: Delete doctor
     if (role === "admin") {
 
         const removeBtn = document.createElement("button");
@@ -55,9 +51,7 @@ export function createDoctorCard(doctor) {
                 `Are you sure you want to delete Dr. ${doctor.name}?`
             );
 
-            if (!confirmDelete) {
-                return;
-            }
+            if (!confirmDelete) return;
 
             try {
                 const token = localStorage.getItem("token");
@@ -93,26 +87,14 @@ export function createDoctorCard(doctor) {
 
         const bookNow = document.createElement("button");
         bookNow.textContent = "Book Now";
-
-        bookNow.addEventListener("click", async (e) => {
-
-            try {
-                const token = localStorage.getItem("token");
-
-                const patientData = await getPatientData(token);
-
-                showBookingOverlay(e, doctor, patientData);
-
-            } catch (error) {
-                console.error("Error fetching patient data:", error);
-                alert("Unable to load patient information.");
-            }
+    
+        bookNow.addEventListener("click", () => {
+            alert("Appointment booking functionality is not implemented yet.");
         });
-
+    
         actionsDiv.appendChild(bookNow);
     }
-
-    // Final card assembly
+    //Final Card Assembly
     card.appendChild(infoDiv);
     card.appendChild(actionsDiv);
 
